@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Cron表达式 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="Cron,Cron表达式,定时任务,下次执行时间">
+    <meta name="description" content="在线Cron表达式解析工具,查看下次执行时间">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>Cron表达式</h1>
+        <div class="group mt-2">
+            <span class="static">表达式</span>
+            <input id="cron_input" class="input inline" type="text" value="*/5 * * * *"
+                   placeholder="分 时 日 月 周">
+            <button class="button primary" onclick="parseCron()">解析</button>
+            <button class="button" onclick="fillSample('0 9 * * 1-5')">工作日9点</button>
+            <button class="button" onclick="fillSample('0 0 1 * *')">每月1号</button>
+        </div>
+        <p id="cron_desc" class="mt-2"></p>
+        <h2 class="mt-2">接下来 10 次执行时间</h2>
+        <table class="table striped fullwidth mt-2">
+            <thead>
+            <tr>
+                <th style="width:80px">序号</th>
+                <th>时间</th>
+            </tr>
+            </thead>
+            <tbody id="cron_next"></tbody>
+        </table>
+        <div class="tile mt-2">
+            <ul>
+                <li>支持 5 段标准 Cron：分 时 日 月 周（周 0=周日，也可用 7）。</li>
+                <li>支持 <code>*</code>、<code>*/n</code>、<code>a-b</code>、<code>a,b</code> 组合。</li>
+                <li>解析在浏览器本地完成。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/cron.js"></script>
+</body>
+</html>

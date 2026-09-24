@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>JWT编解码 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="JWT,JWT解码,JWT编码,JSON Web Token">
+    <meta name="description" content="在线JWT编解码工具,解析Header/Payload,本地处理不上传">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>JWT编解码</h1>
+        <h2 class="mt-2">解码</h2>
+        <textarea id="jwt_input" class="textarea mt-2" rows="6"
+                  placeholder="粘贴 JWT，格式: header.payload.signature"></textarea>
+        <div class="group mt-2">
+            <button class="button primary" onclick="decodeJwt()">解码</button>
+            <button class="button" onclick="clearDecode()">清空</button>
+        </div>
+        <div class="flex mt-2" style="gap:1em">
+            <div style="flex:1">
+                <h3>Header</h3>
+                <textarea id="jwt_header" class="textarea mt-1" rows="10" readonly></textarea>
+            </div>
+            <div style="flex:1">
+                <h3>Payload</h3>
+                <textarea id="jwt_payload" class="textarea mt-1" rows="10" readonly></textarea>
+            </div>
+        </div>
+        <p id="jwt_meta" class="mt-2"></p>
+
+        <h2 class="mt-2">编码（仅生成未签名 Token）</h2>
+        <div class="flex mt-2" style="gap:1em">
+            <div style="flex:1">
+                <h3>Header JSON</h3>
+                <textarea id="encode_header" class="textarea mt-1" rows="8">{
+  "alg": "none",
+  "typ": "JWT"
+}</textarea>
+            </div>
+            <div style="flex:1">
+                <h3>Payload JSON</h3>
+                <textarea id="encode_payload" class="textarea mt-1" rows="8">{
+  "sub": "1234567890",
+  "name": "OKTools",
+  "iat": 1516239022
+}</textarea>
+            </div>
+        </div>
+        <div class="group mt-2">
+            <button class="button primary" onclick="encodeJwt()">编码</button>
+        </div>
+        <textarea id="encode_output" class="textarea mt-2" rows="4" readonly placeholder="编码结果"></textarea>
+        <div class="tile mt-2">
+            <ul>
+                <li>解码与编码均在浏览器本地完成，不会上传服务器。</li>
+                <li>本工具不做签名校验；编码结果使用空签名段，仅便于调试结构。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/jwt.js"></script>
+</body>
+</html>

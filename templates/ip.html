@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>IP查询 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="IP查询,本机IP,客户端IP,User-Agent">
+    <meta name="description" content="在线IP查询工具,查看当前访问IP、User-Agent及常用请求头">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>IP查询</h1>
+        <table class="table striped fullwidth mt-2">
+            <tbody>
+            <tr>
+                <td style="width:180px">客户端 IP</td>
+                <td><strong>{{.ClientIP}}</strong></td>
+            </tr>
+            <tr>
+                <td>Remote Addr</td>
+                <td>{{.RemoteAddr}}</td>
+            </tr>
+            <tr>
+                <td>请求方法</td>
+                <td>{{.Method}}</td>
+            </tr>
+            <tr>
+                <td>Host</td>
+                <td>{{.Host}}</td>
+            </tr>
+            </tbody>
+        </table>
+        <h2 class="mt-2">请求头</h2>
+        <table class="table striped fullwidth mt-2">
+            <thead>
+            <tr>
+                <th style="width:180px">名称</th>
+                <th>值</th>
+            </tr>
+            </thead>
+            <tbody>
+            {{range .Headers}}
+            <tr>
+                <td>{{.Name}}</td>
+                <td style="word-break:break-all">{{.Value}}</td>
+            </tr>
+            {{end}}
+            </tbody>
+        </table>
+        <div class="tile mt-2">
+            <ul>
+                <li>本工具仅展示当前请求的访问信息，数据不落库。</li>
+                <li>若经过反向代理，优先读取 X-Forwarded-For / X-Real-IP。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL转Go Struct - 在线工具 - OKTools</title>
+    <meta name="keywords" content="SQL转Go,CREATE TABLE转Struct,DDL转Go">
+    <meta name="description" content="在线SQL表结构转Go结构体工具,支持MySQL DDL">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>SQL表结构转Go Struct</h1>
+        <textarea id="ddl_input" class="textarea mt-2" rows="16" placeholder="粘贴 CREATE TABLE 语句"></textarea>
+        <div class="group mt-2">
+            <span class="static">标签</span>
+            <select id="tag_style" class="select">
+                <option value="json,gorm">json + gorm</option>
+                <option value="json,db">json + db</option>
+                <option value="json">仅 json</option>
+                <option value="gorm">仅 gorm</option>
+            </select>
+            <label style="margin:0 1em">
+                <input id="with_table_name" type="checkbox" checked> 生成 TableName()
+            </label>
+            <button class="button primary" onclick="convertSql2Go()">转换</button>
+            <button class="button" onclick="copySql2Go()">复制</button>
+            <button class="button" onclick="clearSql2Go()">清空</button>
+            <button class="button" onclick="fillSql2GoSample()">示例</button>
+        </div>
+        <textarea id="go_output" class="textarea mt-2" rows="18" readonly placeholder="Go 结构体输出"></textarea>
+        <div class="tile mt-2">
+            <ul>
+                <li>支持常见 MySQL DDL：int/bigint/varchar/text/datetime/decimal/tinyint(1) 等。</li>
+                <li>解析在浏览器本地完成，复杂约束/索引行会自动跳过。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/sql2go.js"></script>
+</body>
+</html>

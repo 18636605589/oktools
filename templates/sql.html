@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL格式化 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="SQL格式化,SQL美化,SQL压缩">
+    <meta name="description" content="在线SQL格式化工具,支持美化与压缩">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>SQL格式化</h1>
+        <textarea id="sql_input" class="textarea mt-2" rows="14"
+                  placeholder="粘贴 SQL，例如: select id,name from user where id=1"></textarea>
+        <div class="group mt-2">
+            <label style="margin-right:1em">
+                <input id="sql_upper" type="checkbox" checked> 关键字大写
+            </label>
+            <button class="button primary" onclick="formatSql()">美化</button>
+            <button class="button" onclick="minifySql()">压缩</button>
+            <button class="button" onclick="copySql()">复制结果</button>
+            <button class="button" onclick="clearSql()">清空</button>
+        </div>
+        <textarea id="sql_output" class="textarea mt-2" rows="14" readonly placeholder="格式化结果"></textarea>
+        <div class="tile mt-2">
+            <ul>
+                <li>适合常见 SELECT / INSERT / UPDATE / DELETE / CREATE 语句。</li>
+                <li>全部在浏览器本地处理，不会上传服务器。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/sql-format.js"></script>
+</body>
+</html>

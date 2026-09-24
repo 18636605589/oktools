@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>UUID生成 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="UUID,UUID生成,GUID,唯一标识">
+    <meta name="description" content="在线UUID生成工具,支持批量生成UUID v4">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>UUID生成</h1>
+        <div class="group mt-2">
+            <span class="static">数量</span>
+            <input id="uuid_count" class="input inline" type="number" value="5" min="1" max="200"
+                   oninput="if(value>200)value=200;if(value<1)value=1">
+            <span class="static">格式</span>
+            <select id="uuid_format" class="select">
+                <option value="standard">标准 (带连字符)</option>
+                <option value="upper">大写</option>
+                <option value="nodash">无连字符</option>
+                <option value="upper_nodash">大写无连字符</option>
+            </select>
+            <button class="button primary" onclick="generateUuid()">生成</button>
+            <button class="button" onclick="copyUuid()">复制</button>
+            <button class="button" onclick="clearUuid()">清空</button>
+        </div>
+        <textarea id="uuid_output" class="textarea mt-2" rows="18" readonly placeholder="点击生成"></textarea>
+        <div class="tile mt-2">
+            <ul>
+                <li>使用浏览器 crypto API 生成 UUID v4。</li>
+                <li>全部在本地完成，不会上传服务器。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/uuid.js"></script>
+</body>
+</html>

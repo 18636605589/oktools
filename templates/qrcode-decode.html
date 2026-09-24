@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>二维码识别 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="二维码识别,二维码解码,扫码">
+    <meta name="description" content="在线二维码识别工具,上传图片本地解码">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+    <style>
+        #preview_wrap {
+            margin-top: 1em;
+            max-width: 360px;
+            border: 1px dashed #ccc;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fafafa;
+        }
+        #preview_img {
+            max-width: 100%;
+            max-height: 360px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>二维码识别</h1>
+        <div class="group mt-2">
+            <input id="qr_file" class="input" type="file" accept="image/*" onchange="onQrFile(event)">
+            <button class="button" onclick="clearQrDecode()">清空</button>
+            <button class="button" onclick="copyQrResult()">复制结果</button>
+        </div>
+        <div id="preview_wrap" class="mt-2">
+            <span id="preview_tip">选择或拖入二维码图片</span>
+            <img id="preview_img" alt="preview">
+        </div>
+        <h2 class="mt-2">识别结果</h2>
+        <textarea id="qr_result" class="textarea mt-2" rows="8" readonly placeholder="识别结果会显示在这里"></textarea>
+        <div class="tile mt-2">
+            <ul>
+                <li>使用 jsQR 在浏览器本地解码，图片不会上传。</li>
+                <li>建议使用清晰、对比度较高的二维码图片。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/jsqr/jsQR.js"></script>
+<script src="/static/js/qrcode-decode.js"></script>
+</body>
+</html>
