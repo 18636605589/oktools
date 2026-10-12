@@ -135,5 +135,6 @@ func initRouter() *gin.Engine {
 	r.GET("/sql", SQLFormat)
 	r.GET("/qrcode-decode", QRCodeDecode)
 	r.GET("/sql2go", SQL2GO)
+	r.GET("/length-md5", LengthMD5)
 	return r
 }

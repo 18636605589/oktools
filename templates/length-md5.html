@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh_CN">
+<head>
+    <meta charset="UTF-8">
+    <title>长度计算与MD5 - 在线工具 - OKTools</title>
+    <meta name="keywords" content="长度计算,字符数,字节数,MD5">
+    <meta name="description" content="在线计算文本长度并生成MD5,包含字符数、UTF-8字节数、行数">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/static/css/style.css" type="text/css">
+</head>
+<body>
+{{template "aside"}}
+<main>
+    <div class="container">
+        <h1>长度计算与MD5</h1>
+        <textarea id="length_input" class="textarea mt-2" rows="12" placeholder="输入或粘贴文本"></textarea>
+        <div class="group mt-2">
+            <button class="button primary" onclick="calcLengthAndMd5()">计算</button>
+            <button class="button" onclick="copyMd5()">复制MD5</button>
+            <button class="button" onclick="clearLengthMd5()">清空</button>
+        </div>
+        <table class="table striped fullwidth mt-2">
+            <tbody>
+            <tr>
+                <td style="width:180px">字符数</td>
+                <td id="stat_chars">0</td>
+            </tr>
+            <tr>
+                <td>UTF-16 长度</td>
+                <td id="stat_utf16">0</td>
+            </tr>
+            <tr>
+                <td>UTF-8 字节数</td>
+                <td id="stat_bytes">0</td>
+            </tr>
+            <tr>
+                <td>行数</td>
+                <td id="stat_lines">0</td>
+            </tr>
+            <tr>
+                <td>不含空白字符数</td>
+                <td id="stat_nospace">0</td>
+            </tr>
+            <tr>
+                <td>MD5（小写）</td>
+                <td id="stat_md5" style="word-break:break-all"></td>
+            </tr>
+            <tr>
+                <td>MD5（大写）</td>
+                <td id="stat_md5_upper" style="word-break:break-all"></td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="tile mt-2">
+            <ul>
+                <li>字符数按 Unicode 码点计数，emoji 计为 1 个字符。</li>
+                <li>MD5 在浏览器本地计算，文本不会上传。</li>
+            </ul>
+        </div>
+    </div>
+</main>
+<script src="/static/js/crypto-js/3.1.9-1/crypto-js.min.js"></script>
+<script src="/static/js/length-md5.js"></script>
+</body>
+</html>

@@ -124,3 +124,7 @@ func QRCodeDecode(c *gin.Context) {
 func SQL2GO(c *gin.Context) {
 	c.HTML(http.StatusOK, "sql2go.html", nil)
 }
+
+func LengthMD5(c *gin.Context) {
+	c.HTML(http.StatusOK, "length-md5.html", nil)
+}
