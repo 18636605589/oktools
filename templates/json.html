@@ -42,6 +42,7 @@
                     <button class="button" onclick="toJson()">
                         <i class="fa fa-arrow-left"></i>
                     </button>
+                    <button class="button" onclick="unescapeJson()">去除转义</button>
                     <button class="button" onclick="cleanup()">清空</button>
                 </div>
             </div>
@@ -50,19 +51,45 @@
     </div>
 </main>
 <script src="/static/js/jsoneditor/6.1.0/jsoneditor.min.js"></script>
+<script src="/static/js/json-unescape.js?v=2"></script>
 <script>
     const json_editor = new JSONEditor(document.getElementById("json_editor"), {mode: 'code'});
     const tree_editor = new JSONEditor(document.getElementById("tree_editor"), null);
     json_editor.setText(null);
 
-    function toTree() {
-        json_editor.format();
-        tree_editor.set(JSON.parse(json_editor.getText()));
+    function showJson(text, parsed) {
+        json_editor.setText(text);
+        tree_editor.set(parsed);
         tree_editor.expandAll();
+    }
+
+    function toTree() {
+        const raw = json_editor.getText();
+        try {
+            const parsed = JSON.parse(raw);
+            showJson(JSON.stringify(parsed, null, 2), parsed);
+        } catch (e) {
+            json_editor.format();
+            tree_editor.set(JSON.parse(json_editor.getText()));
+            tree_editor.expandAll();
+        }
     }
 
     function toJson() {
         json_editor.setText(JSON.stringify(tree_editor.get(), null, 2))
+    }
+
+    function unescapeJson() {
+        const raw = json_editor.getText();
+        if (!raw || !raw.trim()) {
+            return;
+        }
+        try {
+            const result = normalizeEscapedJson(raw);
+            showJson(result.text, result.value);
+        } catch (e) {
+            alert('无法去除转义: ' + e.message);
+        }
     }
 
     function cleanup() {
